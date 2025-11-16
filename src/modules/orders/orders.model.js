@@ -6,10 +6,10 @@ const OrderSchema = new mongoose.Schema({
     {
       productId: String,
       quantity: Number,
-      price: Number
-    }
+      price: Number,
+    },
   ],
-  total: { type: Number, required: true }
+  total: { type: Number, required: true },
 });
 
 module.exports = mongoose.model('Order', OrderSchema);

@@ -1,0 +1,24 @@
+# Node dependencies
+node_modules/
+
+# Environment variables
+.env
+.env.*.local
+
+# IDE/editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Docker
+*.pid
+*.pid.lock
+
+# MongoDB data volumes
+mongodb_data/
+
+# Misc
+npm-debug.log*
+yarn.lock
+package-lock.json
