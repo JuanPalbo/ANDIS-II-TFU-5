@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions name="OrderService"
+    targetNamespace="urn:OrderService"
+    xmlns:tns="urn:OrderService"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns="http://schemas.xmlsoap.org/wsdl/">
+  <types>
+    <xsd:schema targetNamespace="urn:OrderService">
+      <xsd:complexType name="OrderItem">
+        <xsd:sequence>
+          <xsd:element name="productId" type="xsd:string"/>
+          <xsd:element name="quantity" type="xsd:integer"/>
+          <xsd:element name="price" type="xsd:decimal" minOccurs="0"/>
+          <xsd:element name="productName" type="xsd:string" minOccurs="0"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:complexType name="ArrayOfOrderItem">
+        <xsd:sequence>
+          <xsd:element name="item" type="tns:OrderItem" minOccurs="0" maxOccurs="unbounded"/>
+        </xsd:sequence>
+      </xsd:complexType>
+      <xsd:element name="CreateOrderRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="customerId" type="xsd:string"/>
+            <xsd:element name="items" type="tns:ArrayOfOrderItem"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="CreateOrderResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="success" type="xsd:boolean"/>
+            <xsd:element name="orderId" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="customerName" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="total" type="xsd:decimal" minOccurs="0"/>
+            <xsd:element name="items" type="tns:ArrayOfOrderItem" minOccurs="0"/>
+            <xsd:element name="createdAt" type="xsd:string" minOccurs="0"/>
+            <xsd:element name="error" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetOrderRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="orderId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="GetOrdersByCustomerRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="customerId" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="OrderResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="success" type="xsd:boolean"/>
+            <xsd:element name="order" minOccurs="0">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="orderId" type="xsd:string"/>
+                  <xsd:element name="customerId" type="xsd:string"/>
+                  <xsd:element name="customerName" type="xsd:string"/>
+                  <xsd:element name="total" type="xsd:decimal"/>
+                  <xsd:element name="items" type="tns:ArrayOfOrderItem"/>
+                  <xsd:element name="createdAt" type="xsd:string"/>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="orders" minOccurs="0">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="order" minOccurs="0" maxOccurs="unbounded">
+                    <xsd:complexType>
+                      <xsd:sequence>
+                        <xsd:element name="orderId" type="xsd:string"/>
+                        <xsd:element name="customerId" type="xsd:string"/>
+                        <xsd:element name="customerName" type="xsd:string"/>
+                        <xsd:element name="total" type="xsd:decimal"/>
+                        <xsd:element name="itemCount" type="xsd:integer"/>
+                        <xsd:element name="createdAt" type="xsd:string"/>
+                      </xsd:sequence>
+                    </xsd:complexType>
+                  </xsd:element>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="customer" minOccurs="0">
+              <xsd:complexType>
+                <xsd:sequence>
+                  <xsd:element name="id" type="xsd:string"/>
+                  <xsd:element name="name" type="xsd:string"/>
+                  <xsd:element name="email" type="xsd:string"/>
+                </xsd:sequence>
+              </xsd:complexType>
+            </xsd:element>
+            <xsd:element name="error" type="xsd:string" minOccurs="0"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+    </xsd:schema>
+  </types>
+  <message name="CreateOrderInput">
+    <part name="parameters" element="tns:CreateOrderRequest"/>
+  </message>
+  <message name="CreateOrderOutput">
+    <part name="parameters" element="tns:CreateOrderResponse"/>
+  </message>
+  <message name="GetOrderInput">
+    <part name="parameters" element="tns:GetOrderRequest"/>
+  </message>
+  <message name="GetOrderOutput">
+    <part name="parameters" element="tns:OrderResponse"/>
+  </message>
+  <message name="GetOrdersByCustomerInput">
+    <part name="parameters" element="tns:GetOrdersByCustomerRequest"/>
+  </message>
+  <message name="GetOrdersByCustomerOutput">
+    <part name="parameters" element="tns:OrderResponse"/>
+  </message>
+  <message name="ListOrdersInput"/>
+  <message name="ListOrdersOutput">
+    <part name="parameters" element="tns:OrderResponse"/>
+  </message>
+  <portType name="OrderServicePortType">
+    <operation name="createOrder">
+      <input message="tns:CreateOrderInput"/>
+      <output message="tns:CreateOrderOutput"/>
+    </operation>
+    <operation name="getOrder">
+      <input message="tns:GetOrderInput"/>
+      <output message="tns:GetOrderOutput"/>
+    </operation>
+    <operation name="getOrdersByCustomer">
+      <input message="tns:GetOrdersByCustomerInput"/>
+      <output message="tns:GetOrdersByCustomerOutput"/>
+    </operation>
+    <operation name="listOrders">
+      <input message="tns:ListOrdersInput"/>
+      <output message="tns:ListOrdersOutput"/>
+    </operation>
+  </portType>
+  <binding name="OrderServiceBinding" type="tns:OrderServicePortType">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <operation name="createOrder">
+      <soap:operation soapAction="urn:OrderService#createOrder"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="getOrder">
+      <soap:operation soapAction="urn:OrderService#getOrder"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="getOrdersByCustomer">
+      <soap:operation soapAction="urn:OrderService#getOrdersByCustomer"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+    <operation name="listOrders">
+      <soap:operation soapAction="urn:OrderService#listOrders"/>
+      <input><soap:body use="literal"/></input>
+      <output><soap:body use="literal"/></output>
+    </operation>
+  </binding>
+  <service name="OrderService">
+    <port name="OrderServicePort" binding="tns:OrderServiceBinding">
+      <soap:address location="http://localhost:3000/soap/orders"/>
+    </port>
+  </service>
+</definitions>

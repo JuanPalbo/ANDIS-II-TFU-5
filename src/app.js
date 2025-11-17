@@ -14,6 +14,15 @@ function createApp() {
     res.status(200).json({ status: 'ok' });
   });
 
+    // SOAP health check
+  app.get('/soap/healthz', (req, res) => {
+    res.status(200).json({ 
+      status: 'ok', 
+      soap: 'active',
+      wsdl: 'http://localhost:3000/soap/orders?wsdl'
+    });
+  });
+
   return app;
 }
 
